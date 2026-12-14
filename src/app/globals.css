@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/*
+  Språkstudier v14 – "Una película"
+  VOICE   inspirerande och trygg, kort och drömmande svenska
+  IDEA    sajten beter sig som förtexterna till en film: letterbox, undertexter, kapitel
+  PICTURE Malacas egen film och foton i helbild
+  COLOUR  Natt och Balkonggrön bär ytorna, Kalk är papper, Solnedgång är enda accenten
+  TYPE    Ibarra Real Nova (rubriker, spanska repliker; efter Joaquín Ibarras spanska boktryck), Open Sans (text)
+*/
+
+@theme {
+  --color-kalk: #f7f3ea;
+  --color-kalk-2: #ede6d7;
+  --color-natt: #15130f;
+  --color-natt-2: #221f19;
+  --color-gron: #2f4a2c;
+  --color-gron-2: #243a22;
+  --color-oliv: #535a3f;
+  --color-bla: #5b93c6;
+  --color-sol: #e0572a;
+  --color-sol-2: #f08a5d;
+  --color-sol-mork: #a93d18;
+  --color-grafit: #5c564c;
+  --color-linje: #d9d0bf;
+  /* Spansk känsla: kakelns kobolt och tjurfäktningsarenans ockra (albero) */
+  --color-azulejo: #1d4f91;
+  --color-albero: #d9a441;
+
+  --font-display: "Ibarra Real Nova", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Open Sans Variable", "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-film: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    font-synthesis: none;
+  }
+  body {
+    @apply bg-kalk text-natt font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-sol); color: var(--color-natt); }
+  :focus-visible {
+    outline: 2px solid var(--color-sol);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  [lang="es"] { font-style: italic; }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+  .label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .hero-rubrik { font-size: clamp(2.9rem, min(9.5vw, 13svh), 8.75rem); line-height: 0.96; }
+  .display-xl { font-size: clamp(2.9rem, 7.4vw, 7.25rem); line-height: 0.98; }
+  .display-l { font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1.02; }
+  .display-m { font-size: clamp(1.9rem, 3.6vw, 3.25rem); }
+  .display-s { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; }
+
+  /* Knappar: 48 px höga, tydligt fokus */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3rem; padding: 0.75rem 1.4rem; border-radius: 999px;
+    font-weight: 600; font-size: 0.98rem; line-height: 1.1;
+    transition: background-color .3s var(--ease-film), color .3s var(--ease-film), transform .3s var(--ease-film);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-sol { background: var(--color-sol); color: var(--color-natt); }
+  .btn-sol:hover { background: var(--color-sol-2); }
+  .btn-ljus { background: var(--color-kalk); color: var(--color-natt); }
+  .btn-ljus:hover { background: #fff; }
+  .btn-natt { background: var(--color-natt); color: var(--color-kalk); }
+  .btn-natt:hover { background: var(--color-gron); }
+  .btn-kontur { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn-kontur:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .btn .pil { transition: transform .3s var(--ease-film); }
+  .btn:hover .pil { transform: translateX(3px); }
+
+  /* Filmruta: videon i en rundad ruta med en ljus ram runt, i stället för kant till kant */
+  .frame-wrap {
+    background: var(--color-kalk);
+    padding: calc(3.5rem + 2 * clamp(0.625rem, 1.4vw, 1.5rem)) clamp(0.625rem, 1.4vw, 1.5rem) clamp(0.625rem, 1.4vw, 1.5rem);
+  }
+  .frame-wrap-end { padding-top: clamp(0.625rem, 1.4vw, 1.5rem); }
+  @media (min-width: 768px) { .frame-wrap { padding-top: calc(3.75rem + 2 * clamp(0.625rem, 1.4vw, 1.5rem)); } .frame-wrap-end { padding-top: clamp(0.625rem, 1.4vw, 1.5rem); } }
+  .hero-top { padding-top: calc(3.5rem + 2 * clamp(0.625rem, 1.4vw, 1.5rem) + clamp(1.5rem, 4vw, 3.5rem)); padding-bottom: clamp(0.625rem, 1.4vw, 1.5rem); }
+  .film-frame { border-radius: clamp(20px, 2.2vw, 36px); transform-origin: 50% 0; }
+
+  /* Sidhuvud: svävande kapsel */
+  .site-header {
+    position: fixed; inset-inline: 0; top: 0; z-index: 50; pointer-events: none;
+    padding: clamp(0.625rem, 1.4vw, 1.5rem) clamp(0.625rem, 1.4vw, 1.5rem) 0;
+  }
+  .hdr-bar {
+    pointer-events: auto; max-width: 88rem; border-radius: 999px; color: var(--color-natt);
+    background: color-mix(in srgb, var(--color-kalk) 84%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: 0 0 0 1px rgb(21 19 15 / 0.07), 0 10px 30px -18px rgb(21 19 15 / 0.25);
+    transition: box-shadow .5s var(--ease-film), background-color .5s var(--ease-film);
+  }
+  .site-header[data-scrolled="true"] .hdr-bar {
+    background: color-mix(in srgb, var(--color-kalk) 92%, transparent);
+    box-shadow: 0 0 0 1px rgb(21 19 15 / 0.08), 0 14px 40px -16px rgb(21 19 15 / 0.35);
+  }
+  .hdr-link {
+    display: inline-flex; align-items: center; height: 2.5rem; padding-inline: 1rem; border-radius: 999px;
+    font-size: 0.93rem; font-weight: 500; color: rgb(21 19 15 / 0.72);
+    transition: background-color .25s var(--ease-film), color .25s var(--ease-film);
+  }
+  .hdr-link:hover { color: var(--color-natt); background: rgb(21 19 15 / 0.05); }
+  .hdr-link[aria-current="page"] { color: var(--color-natt); background: rgb(21 19 15 / 0.07); }
+  .hdr-cta {
+    align-items: center; gap: 0.5rem; height: 2.75rem; padding-inline: 1.25rem 1.05rem; border-radius: 999px;
+    background: var(--color-natt); color: var(--color-kalk); font-weight: 600; font-size: 0.92rem;
+    transition: background-color .3s var(--ease-film);
+  }
+  .hdr-cta:hover { background: var(--color-gron); }
+  .hdr-cta .pil { transition: transform .3s var(--ease-film); }
+  .hdr-cta:hover .pil { transform: translateX(3px); }
+
+  .lank {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat;
+    padding-bottom: 2px; transition: background-size .4s var(--ease-film);
+  }
+  .lank:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+  /* Filmkorn ovanpå bilder: håller ihop foton, stillbilder och video */
+  .korn-av::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- Rörelse ---------- */
+
+/* Avslöjande: rent CSS, styrt av när elementet kommer in i bild. Utan stöd syns allt direkt. */
+@supports (animation-timeline: view()) {
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes curtain-in { from { clip-path: inset(5% 0 5% 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+  .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  .curtain { animation: curtain-in linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+}
+
+/* Filmrutan krymper lite och blir rundare när man scrollar förbi (där webbläsaren stöder scrolldriven animation) */
+@supports (animation-timeline: scroll()) {
+  @keyframes frame-ut { to { transform: scale(0.94); border-radius: clamp(28px, 3.4vw, 56px); } }
+  .film-frame:not(.film-frame-static) {
+    animation: frame-ut linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 85vh;
+  }
+}
+
+/* Heron: letterbox-banden glider undan */
+@keyframes band-upp { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes band-ner { from { transform: translateY(0); } to { transform: translateY(100%); } }
+.band-topp { animation: band-upp 1.6s var(--ease-out-expo) .5s both; }
+.band-botten { animation: band-ner 1.6s var(--ease-out-expo) .5s both; }
+
+@keyframes rad-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rad-in, .fade-in { animation: rad-in .9s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+
+/* Frasbandet */
+@keyframes frases { to { transform: translateX(-50%); } }
+.frases-track { animation: frases 70s linear infinite; }
+.frases:hover .frases-track { animation-play-state: paused; }
+
+@keyframes scroll-hint { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(6px); opacity: 1; } }
+.scroll-hint { animation: scroll-hint 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal, .curtain { animation: none !important; }
+  .film-frame { animation: none !important; transform: none !important; }
+  .frases { overflow-x: auto; }
+  .frases-track { animation: none !important; }
+}
+
+/* Tidslinjen i "En vanlig dag" fylls under tiden scenen visas. */
+@keyframes day-fill { from { width: 0; } to { width: 100%; } }
+.day-progress { animation: day-fill var(--dur, 7s) linear forwards; }
+@media (prefers-reduced-motion: reduce) { .day-progress { animation: none; width: 100%; } }
+
+/* Stämpeln */
+@keyframes stamp-spin { to { transform: rotate(360deg); } }
+.stamp-ring { animation: stamp-spin 28s linear infinite; }
+
+/* Jättetext med bild i bokstäverna */
+.bildtext {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 135% auto;
+  background-position: 100% 58%;
+}
+
+/* Lätt parallax i foton */
+@supports (animation-timeline: view()) {
+  @keyframes parallax { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+  .parallax img { animation: parallax linear both; animation-timeline: view(); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-ring, .parallax img { animation: none !important; }
+}
+
+/* Reglage i priskalkylatorn */
+.kalk-range {
+  -webkit-appearance: none; appearance: none; height: 2.25rem; background: transparent; cursor: pointer;
+}
+.kalk-range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, var(--color-sol) var(--fyll, 0%), rgb(21 19 15 / 0.12) var(--fyll, 0%));
+}
+.kalk-range::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(21 19 15 / 0.12); }
+.kalk-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--color-sol); }
+.kalk-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 999px;
+  background: var(--color-natt); border: 4px solid #fff; box-shadow: 0 2px 10px rgb(21 19 15 / 0.3);
+  transition: transform 0.15s ease;
+}
+.kalk-range::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 999px; background: var(--color-natt); border: 4px solid #fff;
+  box-shadow: 0 2px 10px rgb(21 19 15 / 0.3);
+}
+.kalk-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.kalk-range:focus-visible { outline: none; }
+.kalk-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-sol); outline-offset: 2px; }
+.kalk-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-sol); outline-offset: 2px; }
+
+/* Rullistor i formuläret: samma pil som i kalkylatorn */
+.falt-select {
+  -webkit-appearance: none; appearance: none; padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315130f' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: 12px 8px;
+}
+
+/* Filmkorn över film och stora bilder. Ger filmkänsla och döljer komprimeringen i källfilmen. */
+.korn::after,
+.korn-top::after {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.16;
+  animation: korn 0.9s steps(1) infinite;
+}
+.korn::after { z-index: -1; }
+.korn-top::after { z-index: 1; opacity: 0.12; }
+@keyframes korn {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-23px, 11px); }
+  33% { transform: translate(14px, -27px); }
+  50% { transform: translate(-9px, 31px); }
+  67% { transform: translate(29px, 6px); }
+  83% { transform: translate(-31px, -14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .korn::after, .korn-top::after { animation: none; }
+}
