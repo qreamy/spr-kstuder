@@ -36,6 +36,8 @@ Boende (Malaca Institutos priser 2027 i euro; omräknat med ECB:s kurs ${eurSekR
 - Exempel, 4 veckor på heltid: CSN kan ge ${kr(csnFor(4, kurspris.find((k) => k.veckor === 4)!.kr).totalt)} (bidrag, lån att leva på och lån till kursavgift och försäkring).
 
 ## Sidor
+- [Plugga i Spanien](${u("/plugga-i-spanien")}): guide till att plugga spanska i Spanien 2027 med CSN
+- [Plugga spanska till ett bra pris](${u("/plugga-spanska")}): priser, vad som ingår och räkneexempel med CSN
 - [Kurser](${u("/kurser")}): alla kurser med fakta och jämförelse
 - [Priser och CSN](${u("/csn-och-priser")}): priser 2027 och CSN-exempel
 - [Boende](${u("/boende")}): residens, delad lägenhet, värdfamilj

@@ -35,6 +35,10 @@ export function PriceTeaser() {
                 Prislista (PDF)
               </a>
             </div>
+            <p className="mt-5 text-natt/80">
+              Läs mer om att <A href="/plugga-spanska" className="lank">plugga spanska till ett bra pris</A> och om att{" "}
+              <A href="/plugga-i-spanien" className="lank">plugga i Spanien</A>.
+            </p>
           </div>
         </div>
 

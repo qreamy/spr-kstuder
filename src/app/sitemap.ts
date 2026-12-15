@@ -7,6 +7,8 @@ const pages: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/kurser", priority: 0.9 },
   { path: "/csn-och-priser", priority: 0.9 },
+  { path: "/plugga-i-spanien", priority: 0.9 },
+  { path: "/plugga-spanska", priority: 0.9 },
   { path: "/boende", priority: 0.8 },
   { path: "/vanliga-fragor", priority: 0.8 },
   { path: "/for-foraldrar", priority: 0.7 },

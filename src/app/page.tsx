@@ -14,8 +14,8 @@ import { Why } from "@/components/home/Why";
 
 /** Startsidan är filmens trailer: hero, bevis, kurser, en dag på skolan och kapitelval till undersidorna. */
 export const metadata: Metadata = pageMeta({
-  title: "Språkresa till Málaga – plugga spanska med CSN | Språkstudier",
-  description: "Plugga spanska på Malaca Instituto i Málaga. Fyra veckors kurs för 9 990 kr inklusive anmälningsavgift, boende på campus och CSN från 20 år.",
+  title: "Plugga spanska i Spanien – språkresa till Málaga med CSN | Språkstudier",
+  description: "Plugga spanska i Spanien på Malaca Instituto i Málaga. Kurs från 5 590 kr med anmälningsavgift, boende på campus och CSN från 20 år.",
   path: "/",
   absolute: true,
 });

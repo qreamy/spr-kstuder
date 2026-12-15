@@ -15,7 +15,7 @@ export function Footer() {
             Vi hjälper svenska elever att plugga spanska på {site.school.name} i Málaga, med kurs, boende och CSN.
           </p>
         </div>
-        <FooterCol title="Utforska" links={[...site.nav, { href: "/vanliga-fragor", label: "Vanliga frågor" }]} />
+        <FooterCol title="Utforska" links={[...site.nav, { href: "/plugga-i-spanien", label: "Plugga i Spanien" }, { href: "/plugga-spanska", label: "Plugga spanska till ett bra pris" }, { href: "/vanliga-fragor", label: "Vanliga frågor" }]} />
         <div>
           <h2 className="label mb-4 text-kalk/60">Kontakt</h2>
           <ul className="space-y-2">
