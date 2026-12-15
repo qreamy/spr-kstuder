@@ -4,8 +4,7 @@
  */
 export const site = {
   name: "Språkstudier",
-  // Tillfällig adress tills DNS för sprakstudier.se pekar på Vercel. Byt till "https://sprakstudier.se" då.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sprakstudier.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sprakstudier.se",
   locale: "sv_SE",
   description:
     "Plugga spanska i Málaga på Malaca Instituto. Kurser från 15 år, boende på campus och hjälp med CSN, på svenska.",
